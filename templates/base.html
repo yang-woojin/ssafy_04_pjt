@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">  <title>Todo App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">  <title>도서 관리 서비스</title>
   <style>
     .todo-card {
       transition: all 0.3s ease;
@@ -26,19 +26,22 @@
 <body>
   <nav class="navbar bg-primary navbar-expand-lg border-bottom border-body mb-4" data-bs-theme="dark">
     <div class="container-fluid">
-      <a class="navbar-brand" href="{% url 'todos:index' %}">TodoList</a>
+      <a class="navbar-brand" href="{% url 'books:index' %}">도서 관리</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto text-end mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="{% url 'todos:index' %}">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'todos:create' %}">New Todo</a>
+            <a class="nav-link" href="{% url 'books:index' %}">도서 목록</a>
           </li>
           {% if request.user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'books:create' %}">도서 등록</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'accounts:update' %}">회원정보 수정</a>
+            </li>
             <li class="nav-item">
               <a class="nav-link" href="{% url 'accounts:change_password' %}">비밀번호 변경</a>
             </li>
@@ -49,20 +52,23 @@
               </form>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{% url 'accounts:profile' request.user.username %}">Profile</a>
+              <a class="nav-link" href="{% url 'accounts:profile' request.user.username %}">내 프로필</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'todos:index' %}">할 일 목록</a>
             </li>
             <li class="nav-item">
               <form action="{% url 'accounts:logout' %}" method="POST">
                 {% csrf_token %}
-                <input class="nav-link" type="submit" value="Logout">
+                <input class="nav-link" type="submit" value="로그아웃">
               </form>          
             </li>
           {% else %}
             <li class="nav-item">
-              <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+              <a class="nav-link" href="{% url 'accounts:login' %}">로그인</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{% url 'accounts:signup' %}">Signup</a>
+              <a class="nav-link" href="{% url 'accounts:signup' %}">회원가입</a>
             </li>
           {% endif %}
         </ul>
